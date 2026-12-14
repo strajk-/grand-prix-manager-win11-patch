@@ -52,10 +52,6 @@ Tested manually under otvdm (build 2446) on Windows 11:
 The game only has the 2D "bird view" for sessions; there is no 3D race view to test.
 **Not tested:** sound. Reports welcome.
 
-## Not included / open
-The original project goal also includes saturating 16-bit integer overflows (too many upgrades -> car too slow;
-overweight car wraps to near-zero weight). That is **not done**; it needs concrete reproductions.
-
 ## Rebuilding / inspecting
 `tools/` has small Python helpers (NE segment parser, relocation dumper, 16-bit disassembler via `capstone`).
 Run from the repo root with the original exe: `set GPM_EXE=path\to\GPM.EXE`, `pip install capstone pefile`,

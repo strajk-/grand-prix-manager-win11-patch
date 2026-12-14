@@ -62,7 +62,7 @@ Screen titles for the sub-screens exist as strings: `OPTION 13 - DRIVER AIDS`, `
 6 Transmission, 7 E.M.S., 8 Steering System, 9 Fuel Injection, 10 Radiator, 11 Ballast, plus a "Return to main menu"
 prompt. It is keyboard driven (clicking the names does nothing). I typed `11` + Enter once: it returned to the main
 menu and the car weight on the normal screen did not change (665 kg before and after). What the numbers do is
-**[unknown]**; this is the most interesting screen for the weight bug and needs more investigation.
+**[unknown]** and needs more investigation.
 `1` (driver aids) and `3` (external parts) were **not opened**.
 
 ### 3.2 Team data (`debug`)
