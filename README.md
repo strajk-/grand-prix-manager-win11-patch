@@ -16,6 +16,17 @@ No game files are included. You patch **your own copy**; the script never modifi
 
 Other languages / versions have different offsets and are **not** supported (the script refuses them).
 
+## Tested setup
+* **Disc:** original MicroProse CD, volume label `GPM_V101`, game version 1.01. The exe on the disc and the installed
+  exe are byte-identical (SHA-256 above). The disc also ships French, German, Italian and Spanish exes; only the
+  English one was examined.
+* **Install:** done from the disc's `SETUP.EXE` **after** otvdm was already installed, using the **minimal** install
+  (about 3 MB on disk; game data is read from the CD at run time). The installer reported errors under otvdm; every
+  one was dismissed with **Ignore** and the installation still completed. (Not investigated further.)
+* **CD path:** otvdm's `WINDOWS\GPMMICP.INI` holds `[GPM_PATHS] CD=<drive letter of the CD>` and
+  `[GPM_LANGUAGE] TONGUE=ENGLISH`.
+* **Host:** Windows 11 Pro 10.0.26200, otvdm build 2446 with default `otvdm.ini`, 32-bit truecolor desktop.
+
 ## What the patch changes
 | File offset | Old | New | Meaning |
 |---|---|---|---|
