@@ -35,12 +35,21 @@ Other languages / versions have different offsets and are **not** supported (the
 
 See [docs/analysis.md](docs/analysis.md) for the reasoning and evidence.
 
-## Optional: unlock the hidden developer screens
-`patch/GPM_v101_win11_devmenu.ips` is the same fix **plus one byte** (`DEVELOPMENT = 1`). With it, the News screen's
-hidden bottom-left corner opens the developer terminal "Option 13" (type a password such as `wash`, then `win`,
-`debug`, `import`, `drivers`, `tracks`). Full guide, what is verified and what is not:
-[docs/debug-menu.md](docs/debug-menu.md). Symbol/address list: [docs/symbols.md](docs/symbols.md).
-This is a debug switch: back up your saves, and note that the shipped game never sets it.
+## Developer menu (optional)
+The game still contains the developers' debug screens ("Option 13"). A flag keeps them switched off and nothing in the
+shipped game ever turns it on. `patch/GPM_v101_win11_devmenu.ips` is the same fix as above with that flag set.
+
+To open it: go to the **News** screen, click the invisible spot in the **bottom-left corner**, click the input field
+and type a password:
+
+* `wash` - type this first, it makes the text readable
+* `win` - menu for driver aids, internal parts and external parts
+* `debug` - team data
+* `import` - graphics import tool
+* `drivers` / `tracks` - driver and track editors
+
+More detail, including what has and has not been tested, is in [docs/debug-menu.md](docs/debug-menu.md);
+addresses are in [docs/symbols.md](docs/symbols.md). Back up your saves before experimenting.
 
 ## Status
 Tested manually under otvdm (build 2446) on Windows 11:
