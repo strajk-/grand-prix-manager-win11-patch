@@ -28,8 +28,8 @@ See [docs/analysis.md](docs/analysis.md) for the reasoning and evidence.
 Tested manually under otvdm (build 2446) on Windows 11:
 * start-up, menus, Quick Start, car design screens, contracts
 * test session at Silverstone, post-test report
-* Save As and **loading a saved game** (confirmed by the repo owner)
-* **a full race weekend** (confirmed by the repo owner)
+* Save As and **loading a saved game**
+* **a full race weekend**
 
 The game only has the 2D "bird view" for sessions; there is no 3D race view to test.
 **Not tested:** sound. Reports welcome.
