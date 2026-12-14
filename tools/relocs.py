@@ -26,3 +26,23 @@ def impname(m,nameoff):
     n=d[impt+nameoff]; return d[impt+nameoff+1:impt+nameoff+1+n].decode()
 if __name__=='__main__':
     print(mods)
+
+def seg_range(seg):
+    for i,off,ln,fl in segs():
+        if i==seg: return off,ln
+
+def sites(seg):
+    """Yield every fixup site (following NE chains): (site_offset, atp, kind, a, b)
+    kind: 'int' (a=target seg, b=offset), 'imp' (a=module idx, b=ordinal), 'impname'. Additive fixups are single-site."""
+    off,ln=seg_range(seg)
+    for atp,rtp,o,a,b in relocs(seg):
+        kind={0:'int',1:'imp',2:'impname',3:'os'}[rtp&3]
+        additive=bool(rtp&4)
+        if additive or atp not in (2,3,5,11,13):
+            yield o,atp,kind,a,b; continue
+        site=o; seen=0
+        while site<ln and seen<70000:
+            yield site,atp,kind,a,b
+            nxt=struct.unpack_from('<H',d,off+site)[0]
+            if nxt==0xFFFF: break
+            site=nxt; seen+=1
