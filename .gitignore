@@ -1,0 +1,7 @@
+*.exe
+*.EXE
+orig/
+work/
+venv/
+__pycache__/
+*.GPS
